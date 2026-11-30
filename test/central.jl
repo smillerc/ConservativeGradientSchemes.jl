@@ -1,6 +1,6 @@
 @testset "Central gradients and conservative faces" begin
     backend = CPU()
-    for order in (4, 6, 8)
+    for order in (2, 4, 6, 8)
         @testset "Order $order" begin
             scheme = Central{order}()
             x = collect(range(-1.0, 1.0; length = 19))
@@ -56,6 +56,20 @@
     end
 end
 
+@testset "Central second-order faces on three cells" begin
+    backend = CPU()
+    x = [0.0, 1.0, 2.0]
+    q = x .^ 2
+    cells = CartesianIndices(q)
+    faces = Vector{Float64}(undef, 4)
+
+    interpolate_metric_edges!(faces, Central{2}(), q, 1, CartesianIndices(faces), cells, backend)
+    synchronize(backend)
+    # For q = x², the face rule averages the two adjacent point samples,
+    # including the quadratic continuation to x = -1 and x = 3.
+    @test faces == [0.5, 0.5, 2.5, 6.5]
+end
+
 @testset "Central 3D conservative metric identity" begin
     backend = CPU()
     centers = map(n -> collect(range(0.0, 1.0; length = n)), (11, 12, 13))
@@ -68,7 +82,7 @@ end
     )
     cells = CartesianIndices(first(coordinates))
 
-    for order in (4, 6, 8)
+    for order in (2, 4, 6, 8)
         scheme = Central{order}()
         function D(q, axis)
             dest = similar(q)

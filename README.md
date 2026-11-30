@@ -24,7 +24,7 @@ mapping or geometry samples.
 | Scheme | Cell-center gradients | Grid Metrics | Face reconstruction |
 | --- | --- | --- | --- |
 | `MEG{2,4,6,8}` | Yes | Yes | Yes |
-| `Central{4,6,8}` | Yes | Yes | No |
+| `Central{2,4,6,8}` | Yes | Yes | No |
 
 ## What the schemes do
 
@@ -68,7 +68,7 @@ centers = (collect(1.0:12.0),)
 gradient = curvilinear_cell_gradient(scheme, samples, I, centers)
 ```
 
-`left` and `right` are the reconstructed values at the face between cells 6 and 7. Use `Central{4}()`, `Central{6}()`, or `Central{8}()` for centered differences.
+`left` and `right` are the reconstructed values at the face between cells 6 and 7. Use `Central{2}()`, `Central{4}()`, `Central{6}()`, or `Central{8}()` for centered differences.
 
 ## Jacobian and grid metrics
 

@@ -95,7 +95,7 @@ end
     faces = similar(q, (length(x) + 1, length(y), length(z)))
     expected = [a + 2b - 3c for a in (-0.125f0:0.25f0:2.875f0), b in y, c in z]
 
-    for order in (4, 6, 8)
+    for order in (2, 4, 6, 8)
         scheme = Central{order}()
         interpolate_metric_edges!(faces, scheme, q, 1, CartesianIndices(size(faces)), cells, backend)
         metric_cell_derivative!(derivative, scheme, q, 1, device_centers, cells, cells, backend)

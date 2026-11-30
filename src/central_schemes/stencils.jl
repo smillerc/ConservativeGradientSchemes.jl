@@ -8,15 +8,18 @@
     @inbounds return T(coordinates[j + 1] - coordinates[j])
 end
 
+@inline divisor(::Central{2}) = 2
 @inline divisor(::Central{4}) = 12
 @inline divisor(::Central{6}) = 60
 @inline divisor(::Central{8}) = 840
 
+@inline derivative_weights(::Central{2}) = (1,)
 @inline derivative_weights(::Central{4}) = (8, -1)
 @inline derivative_weights(::Central{6}) = (45, -9, 1)
 @inline derivative_weights(::Central{8}) = (672, -168, 32, -3)
 
 # Differencing two consecutive interior faces recovers derivative_weights.
+@inline face_weights(::Central{2}) = (1, 1)
 @inline face_weights(::Central{4}) = (-1, 7, 7, -1)
 @inline face_weights(::Central{6}) = (1, -8, 37, 37, -8, 1)
 @inline face_weights(::Central{8}) = (-3, 29, -139, 533, 533, -139, 29, -3)
@@ -26,6 +29,8 @@ end
 # interior face rule as the target functional. Reflect these rows at the high
 # boundary. Matching the degree-Order moment also cancels its constant face
 # error when taking differences across the transition to the interior.
+@inline boundary_weights(::Central{2}, row) = (4, -3, 1)
+
 @inline function boundary_weights(::Central{4}, row)
     rows = ((27, -31, 25, -11, 2), (2, 17, -11, 5, -1))
     @inbounds return rows[row]
