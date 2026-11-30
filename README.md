@@ -1,6 +1,7 @@
 # ConservativeGradientSchemes.jl
 
 [![CI](https://github.com/smillerc/ConservativeGradientSchemes.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/smillerc/ConservativeGradientSchemes.jl/actions/workflows/CI.yml)
+![Local test coverage](coverage.svg)
 
 `ConservativeGradientSchemes` is designed to provide finite-difference gradients and scalar face reconstruction on structured grids. These grids must use a constant step along each logical axis.
 
@@ -129,3 +130,14 @@ next to the Julia source and test files.
 ```sh
 julia --project=. -e 'using Pkg; Pkg.test(coverage=true, julia_args=["--check-bounds=auto"])'
 ```
+
+The badge shows the last published line coverage for `src/`. Use a fresh set
+of `.cov` files to refresh it. Install CoverageTools in a separate Julia
+environment once, then run the badge script.
+
+```sh
+julia --project=@coverage-badge -e 'using Pkg; Pkg.add("CoverageTools")'
+julia --project=@coverage-badge scripts/coverage_badge.jl
+```
+
+Commit the updated `coverage.svg` to publish the result.
