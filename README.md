@@ -1,7 +1,6 @@
 # ConservativeGradientSchemes.jl
 
 [![CI](https://github.com/smillerc/ConservativeGradientSchemes.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/smillerc/ConservativeGradientSchemes.jl/actions/workflows/CI.yml)
-[![Coverage](https://codecov.io/gh/smillerc/ConservativeGradientSchemes.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/smillerc/ConservativeGradientSchemes.jl)
 
 `ConservativeGradientSchemes` is designed to provide finite-difference gradients and scalar face reconstruction on structured grids. These grids must use a constant step along each logical axis.
 
@@ -121,3 +120,12 @@ The metric sweep writes one derivative component at a time. The caller or grid
 package assembles the Jacobian matrix, computes its determinant and inverse,
 and constructs the grid metrics. Supply the inverse Jacobian when you call
 `physical_cell_gradient`.
+
+## Local test coverage
+
+Run this command from the package root to write line coverage to `.cov` files
+next to the Julia source and test files.
+
+```sh
+julia --project=. -e 'using Pkg; Pkg.test(coverage=true, julia_args=["--check-bounds=auto"])'
+```
