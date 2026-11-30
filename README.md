@@ -1,5 +1,8 @@
 # ConservativeGradientSchemes.jl
 
+[![CI](https://github.com/smillerc/ConservativeGradientSchemes.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/smillerc/ConservativeGradientSchemes.jl/actions/workflows/CI.yml)
+[![Coverage](https://codecov.io/gh/smillerc/ConservativeGradientSchemes.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/smillerc/ConservativeGradientSchemes.jl)
+
 `ConservativeGradientSchemes` is designed to provide finite-difference gradients and scalar face reconstruction on structured grids. These grids must use a constant step along each logical axis.
 
 - **Cell-center gradients.** Pass logical cell coordinates as `centers` and

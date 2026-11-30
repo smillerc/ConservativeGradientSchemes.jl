@@ -54,9 +54,8 @@ end
     return (672d1 - 168d2 + 32d3 - 3d4) / 840
 end
 
-@inline function centered_metric_first(scheme::MEG, q, I, axis)
+@inline function centered_metric_first(scheme::MEG, q::AbstractArray{T}, I, axis) where {T}
     weights, divisor = metric_centered_weights(scheme)
-    T = eltype(q)
     terms = ntuple(Val(length(weights))) do k
         (T(weights[k]) / T(divisor)) * centered_difference(Metric(), q, I, axis, k)
     end
@@ -64,7 +63,7 @@ end
     return value * (abs(value) >= eps(T))
 end
 
-@inline function centered_metric_first(::MEG{6}, q, I, axis)
+@inline function centered_metric_first(::MEG{6}, q::AbstractArray, I, axis)
     d1 = centered_difference(Metric(), q, I, axis, 1)
     d2 = centered_difference(Metric(), q, I, axis, 2)
     d3 = centered_difference(Metric(), q, I, axis, 3)

@@ -22,6 +22,8 @@ jobs:
       fail-fast: false
       matrix:
         version:
+          - '1.11'
+          - '1.12'
           - '1.13'
         os:
           - ubuntu-latest
@@ -44,4 +46,11 @@ jobs:
           POCL_CACHE_DIR: ${{ runner.temp }}/pocl
         with:
           check_bounds: auto
-          coverage: 'false'
+          coverage: ${{ matrix.version == '1.13' }}
+      - uses: julia-actions/julia-processcoverage@v1
+        if: matrix.version == '1.13'
+      - uses: codecov/codecov-action@v5
+        if: matrix.version == '1.13'
+        with:
+          files: ./lcov.info
+          token: ${{ secrets.CODECOV_TOKEN }}
