@@ -47,3 +47,17 @@ jobs:
         with:
           check_bounds: auto
           coverage: ${{ matrix.version == '1.13' }}
+      - name: Report line coverage
+        if: matrix.version == '1.13'
+        run: |
+          julia --startup-file=no --project=@coverage-ci -e 'using Pkg; Pkg.add("CoverageTools")'
+          julia --startup-file=no --project=@coverage-ci -e '
+            using CoverageTools
+            covered, total = get_summary(process_folder("src"))
+            covered > 0 || error("No source coverage recorded")
+            percentage = round(100 * covered / total; digits = 1)
+            open(ENV["GITHUB_STEP_SUMMARY"], "a") do summary
+                println(summary, "### Line coverage")
+                println(summary, "**", percentage, "%** (", covered, " of ", total, " source lines)")
+            end
+          '
